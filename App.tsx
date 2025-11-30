@@ -1,45 +1,47 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from "react";
+import { View, Text, StyleSheet } from "react-native";
+import Login from "./Login";
+import ButtonC from "./ButtonC";
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+// Menu simple
+const Menu = ({ user, goToLogin }) => {
+  const handleMedecine = () => alert("Section Médecine");
+  const handleIfoad = () => alert("Ouverture IFOAD");
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Text style={styles.title}>Bienvenue {user} </Text>
+      <ButtonC TEXT="Médecine" onPress={handleMedecine} />
+      <ButtonC TEXT="IFoAD" onPress={handleIfoad} />
+      <ButtonC TEXT="Déconnexion" onPress={goToLogin} />
     </View>
   );
+};
+
+export default function App() {
+  const [page, setPage] = useState("login"); // login | menu
+  const [user, setUser] = useState("");
+
+  // Fonction pour aller au Menu
+  const goToMenu = (username) => {
+    setUser(username);
+    setPage("menu");
+  };
+
+  // Fonction pour revenir au Login
+  const goToLogin = () => {
+    setUser("");
+    setPage("login");
+  };
+
+  // Navigation manuelle
+  if (page === "login") return <Login goToMenu={goToMenu} />;
+  if (page === "menu") return <Menu user={user} goToLogin={goToLogin} />;
+
+  return null;
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1, justifyContent: "center", padding: 20 },
+  title: { fontSize: 24, textAlign: "center", marginBottom: 20 },
 });
-
-export default App;
