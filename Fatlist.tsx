@@ -1,66 +1,47 @@
+
 import React from 'react';
-import { Image, Text, View, StyleSheet, ScrollView, FlatList, TouchableOpacity, Alert } from 'react-native';
+import { View, FlatList, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
 
-const data = [
-  { id: '1', name: 'Oumar', lastname: 'Traoré', photo: 'https://randomuser.me/api/portraits/men/10.jpg' },
-  { id: '2', name: 'Awa', lastname: 'Kaboré', photo: 'https://randomuser.me/api/portraits/women/12.jpg' },
-  { id: '3', name: 'Issa', lastname: 'Ouédraogo', photo: 'https://randomuser.me/api/portraits/men/32.jpg' },
-  { id: '4', name: 'Mariam', lastname: 'Zongo', photo: 'https://randomuser.me/api/portraits/women/44.jpg' },
-  { id: '5', name: 'Salif', lastname: 'Sanou', photo: 'https://randomuser.me/api/portraits/men/55.jpg' },
-];
-
-export default function DataList() {
-
-  const handlePress = (item) => {
-    Alert.alert(
-      "Informations",
-      `Nom : ${item.name}\nPrénom : ${item.lastname}\nID : ${item.id}`
-    );
-  };
-
+export default function Fatlist({ tasks, onManage, onRemove }) {
   return (
-    <ScrollView>
-      <View style={{ padding: 10 }}>
-        <FlatList
-          data={data}
-          keyExtractor={(item) => item.id}
-          scrollEnabled={false}
-          renderItem={({ item }) => (
-            <TouchableOpacity onPress={() => handlePress(item)}>
-              <View style={styles.card}>
-                <Image source={{ uri: item.photo }} style={styles.photo} />
-                <View>
-                  <Text style={styles.name}>{item.name} {item.lastname}</Text>
-                </View>
-              </View>
+    <FlatList
+      data={tasks}
+      keyExtractor={(item) => item.id}
+      contentContainerStyle={{ paddingBottom: 40 }}
+      ListEmptyComponent={() => (
+        <Text style={{ textAlign: 'center', marginTop: 20 }}>Aucune personne</Text>
+      )}
+      renderItem={({ item }) => (
+        <View style={styles.taskItem}>
+          {/* Photo + Nom */}
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Image source={{ uri: item.photo }} style={styles.photo} />
+            <Text style={{ marginLeft: 10, fontSize: 16 }}>{item.title}</Text>
+          </View>
+
+          {/* Boutons ⚙️ et 🗑 */}
+          <View style={{ flexDirection: 'row' }}>
+            <TouchableOpacity onPress={() => onManage(item)}>
+              <Text style={{ color: 'blue', marginRight: 20 }}>⚙️</Text>
             </TouchableOpacity>
-          )}
-        />
-      </View>
-    </ScrollView>
+
+            <TouchableOpacity onPress={() => onRemove(item.id)}>
+              <Text style={{ color: 'red' }}>🗑</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
+  taskItem: {
     flexDirection: 'row',
-    alignItems: 'center', 
+    justifyContent: 'space-between',
     paddingVertical: 10,
-    paddingHorizontal: 5,
-    backgroundColor: '#FFFFFF',
-    marginBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0', 
+    borderBottomColor: '#eee',
   },
-  photo: {
-    width: 55,
-    height: 55,
-    borderRadius: 30,
-    marginRight: 15,
-  },
-  name: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: '#000',
-  },
+  photo: { width: 40, height: 40, borderRadius: 20 },
 });

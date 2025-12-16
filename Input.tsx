@@ -1,28 +1,37 @@
 import React from 'react';
-import { TextInput, StyleSheet } from 'react-native';
+import { View, TextInput, StyleSheet } from 'react-native';
 
-const Input = ({ placeholder, value, onChangeText,  }) => {
+export default function Input({ nom, setNom, prenom, setPrenom }) {
   return (
-    <TextInput
-      style={styles.input}
-      placeholder={placeholder}
-      value={value}
-      onChangeText={onChangeText}
-    
-
-    />
+    <View style={styles.row}>
+      <TextInput
+        style={[styles.input, { marginRight: 5 }]}
+        placeholder="Nom"
+        value={nom}
+        onChangeText={setNom}
+      />
+      <TextInput
+        style={[styles.input, { marginLeft: 5 }]}
+        placeholder="Prénom"
+        value={prenom}
+        onChangeText={setPrenom}
+      />
+    </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
   input: {
+    flex: 1,
     borderWidth: 1,
     borderColor: "#000",
     borderRadius: 8,
     padding: 10,
-    marginBottom: 12,
     fontSize: 18,
   },
 });
-
-export default Input;

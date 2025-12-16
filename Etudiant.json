@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "nom": "Traoré",
+    "prenom": "Awa",
+    "age": 22,
+    "photo": "https://randomuser.me/api/portraits/women/1.jpg"
+  },
+  {
+    "id": 2,
+    "nom": "Ouédraogo",
+    "prenom": "Thomas",
+    "age": 25,
+    "photo": "https://randomuser.me/api/portraits/men/2.jpg"
+  },
+  {
+    "id": 3,
+    "nom": "Diallo",
+    "prenom": "Fatimata",
+    "age": 21,
+    "photo": "https://randomuser.me/api/portraits/women/3.jpg"
+  },
+  {
+    "id": 4,
+    "nom": "Nikiéma",
+    "prenom": "Issa",
+    "age": 23,
+    "photo": "https://randomuser.me/api/portraits/men/4.jpg"
+  },
+  {
+    "id": 5,
+    "nom": "Kaboré",
+    "prenom": "Mariam",
+    "age": 20,
+    "photo": "https://randomuser.me/api/portraits/women/5.jpg"
+  },
+  {
+    "id": 6,
+    "nom": "Sanogo",
+    "prenom": "Yacouba",
+    "age": 24,
+    "photo": "https://randomuser.me/api/portraits/men/6.jpg"
+  },
+  {
+    "id": 7,
+    "nom": "Barry",
+    "prenom": "Ramatou",
+    "age": 19,
+    "photo": "https://randomuser.me/api/portraits/women/7.jpg"
+  },
+  {
+    "id": 8,
+    "nom": "Zongo",
+    "prenom": "Basile",
+    "age": 26,
+    "photo": "https://randomuser.me/api/portraits/men/8.jpg"
+  },
+  {
+    "id": 9,
+    "nom": "Kientega",
+    "prenom": "Sylvie",
+    "age": 23,
+    "photo": "https://randomuser.me/api/portraits/women/9.jpg"
+  },
+  {
+    "id": 10,
+    "nom": "Ouedraogo",
+    "prenom": "Samson",
+    "age": 22,
+    "photo": "https://randomuser.me/api/portraits/men/10.jpg"
+  },
+  {
+    "id": 11,
+    "nom": "Sorgho",
+    "prenom": "Irène",
+    "age": 20,
+    "photo": "https://randomuser.me/api/portraits/women/11.jpg"
+  },
+  {
+    "id": 12,
+    "nom": "Kone",
+    "prenom": "Abdoulaye",
+    "age": 27,
+    "photo": "https://randomuser.me/api/portraits/men/12.jpg"
+  },
+  {
+    "id": 13,
+    "nom": "Zerbo",
+    "prenom": "Aminata",
+    "age": 24,
+    "photo": "https://randomuser.me/api/portraits/women/13.jpg"
+  },
+  {
+    "id": 14,
+    "nom": "Coulibaly",
+    "prenom": "Seydou",
+    "age": 23,
+    "photo": "https://randomuser.me/api/portraits/men/14.jpg"
+  },
+  {
+    "id": 15,
+    "nom": "Ouedraogo",
+    "prenom": "Nassira",
+    "age": 22,
+    "photo": "https://randomuser.me/api/portraits/women/15.jpg"
+  }
+]
